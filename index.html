@@ -437,7 +437,7 @@ window.FRAMES = [
     try { var a = JSON.parse(localStorage.getItem(CART) || '[]'); return Array.isArray(a) ? a.filter(function (l) { return itemBySlug(l.slug) && l.qty > 0; }) : []; }
     catch (e) { return []; }
   }
-  function writeCart(l) { try { localStorage.setItem(CART, JSON.stringify(l)); } catch (e) {} paint(); }
+  function writeCart(l) { try { localStorage.setItem(CART, JSON.stringify(l)); } catch (e) {} paint(); try { window.dispatchEvent(new Event('zaarab:cart')); } catch (e) {} }
   function addLine(slug, size, qty) {
     var l = readCart(), f = null;
     for (var i = 0; i < l.length; i++) if (l[i].slug === slug && l[i].size === size) f = l[i];
@@ -664,6 +664,7 @@ window.FRAMES = [
       window.open('https://wa.me/' + Z.phoneIntl + '?text=' + encodeURIComponent(msg), '_blank');
     });
 
+    window.addEventListener('zaarab:cart', render);
     render();
     paint();
   }
